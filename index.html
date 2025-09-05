@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denuwan Wijesinghe | AI Undergraduate | Tech Innovator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#0d9488',
+                        accent: '#8b5cf6',
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dark mode toggle
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const html = document.documentElement;
+            
+            // Check for user preference
+            if (localStorage.getItem('darkMode') === 'enabled' || 
+                (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+                if (darkModeToggle) darkModeToggle.checked = true;
+            }
+            
+            if (darkModeToggle) {
+                darkModeToggle.addEventListener('change', function() {
+                    if (this.checked) {
+                        html.classList.add('dark');
+                        localStorage.setItem('darkMode', 'enabled');
+                    } else {
+                        html.classList.remove('dark');
+                        localStorage.setItem('darkMode', 'disabled');
+                    }
+                });
+            }
+            
+            // Scroll animations - Removed Intersection Observer to fix scrolling issue
+            // Instead, we'll add animations on page load with staggered delays
+            setTimeout(() => {
+                document.querySelectorAll('.animate-on-load').forEach((el, index) => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                });
+            }, 300);
+            
+            // Scroll to top button
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            if (scrollToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 300) {
+                        scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+                        scrollToTopBtn.classList.add('opacity-100');
+                    } else {
+                        scrollToTopBtn.classList.remove('opacity-100');
+                        scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+                    }
+                });
+                
+                scrollToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! I will get back to you soon.');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        /* Removed animation classes that were causing issues */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .project-card {
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #0d9488;
+        }
+        
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 15px);
+            background-color: #cbd5e1;
+        }
+        
+        .dark .timeline-item:after {
+            background-color: #334155;
+        }
+        
+        .btn-primary {
+            background-color: #1e40af;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: #1e40af;
+            border: 2px solid #1e40af;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1e40af;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Animation classes for page load instead of scroll */
+        .animate-on-load {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        /* Staggered animations */
+        .animate-delay-1 { transition-delay: 0.1s; }
+        .animate-delay-2 { transition-delay: 0.2s; }
+        .animate-delay-3 { transition-delay: 0.3s; }
+        .animate-delay-4 { transition-delay: 0.4s; }
+        .animate-delay-5 { transition-delay: 0.5s; }
+        .animate-delay-6 { transition-delay: 0.6s; }
+        .animate-delay-7 { transition-delay: 0.7s; }
+        .animate-delay-8 { transition-delay: 0.8s; }
+    </style>
+</head>
+<body class="bg-light text-dark dark:bg-gray-900 dark:text-light transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-primary dark:text-secondary">Denuwan W.</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-secondary dark:hover:text-primary transition-colors">Home</a>
+                <a href="#about" class="hover:text-secondary dark:hover:text-primary transition-colors">About</a>
+                <a href="#skills" class="hover:text-secondary dark:hover:text-primary transition-colors">Skills</a>
+                <a href="#experience" class="hover:text-secondary dark:hover:text-primary transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-secondary dark:hover:text-primary transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-secondary dark:hover-text-primary transition-colors">Contact</a>
+            </div>
+            <!--div class="flex items-center space-x-4">
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="darkModeToggle" class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-secondary"></div>
+                </label>
+                <button class="md:hidden">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div-->
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary/10 to-secondary/10 dark:from-gray-800 dark:to-gray-900 pt-20">
+        <div class="container mx-auto px-4 py-20 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 animate-on-load animate-delay-1">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Hi, I'm <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Denuwan Wijesinghe</span></h1>
+                <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-6">
+                    <i class="fas fa-graduation-cap mr-2"></i>2nd Year AI Undergraduate | Tech Innovator | Startup Builder | Digital Creator | AI Educator
+                </p>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+                    <i class="fas fa-lightbulb mr-2 text-secondary"></i> Passionate about AI, startups, and technology for good, I combine my background in artificial intelligence, design, and innovation to build impactful projects and inspire the next generation of technologists.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="btn-primary px-6 py-3 rounded-lg font-medium inline-flex items-center justify-center">
+                        <i class="fas fa-envelope mr-2"></i> Contact Me
+                    </a>
+                    <button class="btn-secondary px-6 py-3 rounded-lg font-medium inline-flex items-center justify-center">
+                        <i class="fas fa-file-alt mr-2"></i> View Resume
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center animate-on-load animate-delay-2">
+                <div class="relative">
+                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-br from-primary to-secondary p-1">
+                        <div class="w-full h-full rounded-full bg-white dark:bg-gray-800 flex items-center justify-center">
+                            <img src="https://media.licdn.com/dms/image/v2/D5603AQEEEVHPHHJkbA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1711004096787?e=1759968000&v=beta&t=mUJfDhQxTmL3zZlXzENcpi9CqG6JMJpkgb4xp0wTxs4" alt="Denuwan Wijesinghe" class="w-60 h-60 md:w-72 md:h-72 rounded-full object-cover shadow-lg">
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 w-20 h-20 bg-secondary rounded-full flex items-center justify-center text-white text-xl">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-load animate-delay-1">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 animate-on-load animate-delay-2">
+                    <h3 class="text-2xl font-bold mb-6">My Journey</h3>
+                    <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+                        I'm an AI undergraduate at the University of Moratuwa with a passion for technology, innovation, and entrepreneurship. 
+                        My journey began with a curiosity for how things work, which evolved into building solutions that impact people's lives.
+                    </p>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-school mr-2 text-secondary"></i> Education
+                        </h4>
+                        <p class="text-gray-700 dark:text-gray-300 mb-2">BSc (Hons) Artificial Intelligence (2024–2028) – University of Moratuwa</p>
+                        <p class="text-gray-700 dark:text-gray-300 mb-2">Defence Services College Kurunegala – GCE A/Ls (2022, Mathematics Stream)</p>
+<div class="mt-4 space-y-2">
+    <div class="flex items-center">
+        <span class="w-4 h-4 bg-green-500 rounded-full mr-3"></span>
+        <span class="font-medium text-gray-800 dark:text-gray-200">Combined Mathematics: <span class="font-bold text-green-600 dark:text-green-400">A</span></span>
+    </div>
+    <div class="flex items-center">
+        <span class="w-4 h-4 bg-green-500 rounded-full mr-3"></span>
+        <span class="font-medium text-gray-800 dark:text-gray-200">Physics: <span class="font-bold text-green-600 dark:text-green-400">A</span></span>
+    </div>
+    <div class="flex items-center">
+        <span class="w-4 h-4 bg-green-500 rounded-full mr-3"></span>
+        <span class="font-medium text-gray-800 dark:text-gray-200">ICT: <span class="font-bold text-green-600 dark:text-green-400">A</span></span>
+    </div>
+</div>  
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-certificate mr-2 text-secondary"></i> Certifications
+                        </h4>
+                        <div class="space-y-2 text-gray-700 dark:text-gray-300">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Cisco CCNAv7 (Networking)</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Cisco Cybersecurity</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Google & Kaggle – 5-Day Gen AI Intensive</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>Hugging Face – AI Agents Fundamentals</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-secondary mr-2"></i>
+                                <span>University of Helsinki – Elements of AI</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4 flex items-center">
+                            <i class="fas fa-trophy mr-2 text-secondary"></i> Achievements
+                        </h4>
+                        <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Semi-finalist – Hack X 9.0</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Freelance Digital Content Creator since 2020</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Founder of Demetrix Co. (Web & Digital Solutions brand)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Mentor & Speaker for IoT workshops in schools</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>AI Content Creator on TikTok & YouTube – sharing tutorials, insights, and trends in AI to educate and inspire audiences</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 flex justify-center animate-on-load animate-delay-3">
+                    <div class="relative">
+                        <div class="w-80 h-80 bg-gradient-to-br from-secondary to-primary rounded-2xl flex items-center justify-center">
+                            <div class="text-white text-center p-8">
+                                <i class="fas fa-user-graduate text-6xl mb-4"></i>
+                                <h3 class="text-2xl font-bold mb-2">AI Undergraduate</h3>
+                                <p class="text-lg opacity-90">University of Moratuwa</p>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-primary rounded-xl flex items-center justify-center text-white">
+                            <i class="fas fa-lightbulb text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-6 -right-6 w-20 h-20 bg-secondary rounded-full flex items-center justify-center text-white">
+                            <i class="fas fa-robot text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-load animate-delay-1">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Skills & Expertise</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    I specialize in a diverse range of technologies and creative disciplines, allowing me to build comprehensive solutions from concept to execution.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Programming & Tech -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg skill-card hover:shadow-xl animate-on-load animate-delay-2">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-code text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Programming & Tech</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>Python & Django</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>REST API Development</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>HTML, CSS, JavaScript</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>Kotlin (beginner)</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>IoT basics (Arduino, ESP32)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI & Data Science -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg skill-card hover:shadow-xl animate-on-load animate-delay-3">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-secondary/10 dark:bg-secondary/20 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-brain text-secondary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">AI & Data Science</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>Generative AI</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>AI Agents (LangGraph, function calling)</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>Computer Vision</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>RAG systems</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Design & Creativity -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg skill-card hover:shadow-xl animate-on-load animate-delay-4">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-accent/10 dark:bg-accent/20 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-paint-brush text-accent text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Design & Creativity</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>Graphic Design & Illustration</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>Motion Graphics</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>Logo Design & Branding</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>Video Editing</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-circle text-xs text-secondary mr-2"></i>
+                            <span>AI-focused Content Creation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content Creation Section -->
+            <div class="mt-12 bg-white dark:bg-gray-800 rounded-xl p-8 shadow-lg animate-on-load animate-delay-5">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-video text-purple-600 dark:text-purple-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold">Content Creation</h3>
+                </div>
+                <p class="text-gray-700 dark:text-gray-300 mb-4">
+                    AI-focused TikTok & YouTube content — educating students and tech enthusiasts with engaging short-form and long-form content
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <span class="bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 px-3 py-1 rounded-full text-sm">TikTok Content Creation</span>
+                    <span class="bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 px-3 py-1 rounded-full text-sm">YouTube Tutorials</span>
+                    <span class="bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 px-3 py-1 rounded-full text-sm">AI Trend Analysis</span>
+                    <span class="bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 px-3 py-1 rounded-full text-sm">Educational Shorts</span>
+                    <span class="bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 px-3 py-1 rounded-full text-sm">Tech Explainer Videos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Experience Section -->
+<section id="experience" class="py-20 bg-white dark:bg-gray-800">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16 animate-on-load animate-delay-1">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Experience</h2>
+            <div class="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto">
+            <div class="space-y-12">
+                <!-- Experience Item 1 -->
+                <div class="relative pl-8 border-l-2 border-gray-200 dark:border-gray-700 pb-8 animate-on-load animate-delay-2">
+                    <div class="absolute w-4 h-4 bg-secondary rounded-full -left-[9px] top-0"></div>
+                    <h3 class="text-2xl font-bold mb-1">AI Content Creator (TikTok & YouTube)</h3>
+                    <p class="text-primary font-medium mb-3">2023 – Present</p>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Producing engaging AI content for students and professionals, sharing tutorials, insights, and trends in AI to educate and inspire audiences.
+                    </p>
+                </div>
+                
+                <!-- Experience Item 2 -->
+                <div class="relative pl-8 border-l-2 border-gray-200 dark:border-gray-700 pb-8 animate-on-load animate-delay-3">
+                    <div class="absolute w-4 h-4 bg-secondary rounded-full -left-[9px] top-0"></div>
+                    <h3 class="text-2xl font-bold mb-1">Founder & Web Developer @ Demetrix Co.</h3>
+                    <p class="text-primary font-medium mb-3">2024 – Present</p>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Building innovative web solutions for clients across various industries. Leading development teams and implementing cutting-edge technologies to deliver exceptional digital experiences.
+                    </p>
+                </div>
+                
+                <!-- Experience Item 3 -->
+                <div class="relative pl-8 border-l-2 border-gray-200 dark:border-gray-700 pb-8 animate-on-load animate-delay-4">
+                    <div class="absolute w-4 h-4 bg-secondary rounded-full -left-[9px] top-0"></div>
+                    <h3 class="text-2xl font-bold mb-1">Freelance Digital Content Creator</h3>
+                    <p class="text-primary font-medium mb-3">2020 – Present</p>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Creating engaging digital content for brands and businesses. Specializing in video production, graphic design, and social media strategy to help clients grow their online presence.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Workshops Section -->
+            <div class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-700 animate-on-load animate-delay-5">
+                <h3 class="text-2xl font-bold mb-6 flex items-center">
+                    <i class="fas fa-chalkboard-teacher mr-3 text-secondary"></i> Workshops & Contributions
+                </h3>
+                
+                <div class="bg-gradient-to-r from-secondary/10 to-primary/10 dark:from-secondary/20 dark:to-primary/20 rounded-xl p-8">
+                    <h4 class="text-xl font-bold mb-4">IoT Mentor & Speaker</h4>
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">2025</p>
+                    <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-secondary mt-1 mr-3 flex-shrink-0"></i>
+                            <span>Conducted IoT workshops with Arduino & ESP32 for school students</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-secondary mt-1 mr-3 flex-shrink-0"></i>
+                            <span>Designed starter kits for beginners in electronics and programming</span>
+                        </li>
+                        <!--li class="flex items-start">
+                            <i class="fas fa-check-circle text-secondary mt-1 mr-3 flex-shrink-0"></i>
+                            <span>Built short-term programming & robotics courses for young learners</span>
+                        </li-->
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-secondary mt-1 mr-3 flex-shrink-0"></i>
+                            <span>Mentored students in developing their first IoT projects</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-load animate-delay-1">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    A collection of my most impactful projects that showcase my technical skills and creative approach to problem-solving.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg project-card animate-on-load animate-delay-2">
+                    <div class="h-48 bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                        <i class="fas fa-map-marked-alt text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">🗺️ Smart Travel Itinerary Generator</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            AI + RAG system that creates personalized travel plans based on user preferences and budget constraints.
+                        </p>
+                        <button class="btn-secondary px-4 py-2 text-sm w-full">View More</button>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg project-card animate-on-load animate-delay-3">
+                    <div class="h-48 bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+                        <i class="fas fa-apple-alt text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">🍎 Fruit Cashier & Billing System</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Computer Vision + IoT system built on Raspberry Pi that automatically identifies fruits and generates bills.
+                        </p>
+                        <button class="btn-secondary px-4 py-2 text-sm w-full">View More</button>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg project-card animate-on-load animate-delay-4">
+                    <div class="h-48 bg-gradient-to-br from-accent to-primary flex items-center justify-center">
+                        <i class="fas fa-database text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">📊 Inventory Management System</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Comprehensive Django-based system for tracking inventory, managing suppliers, and generating business reports.
+                        </p>
+                        <button class="btn-secondary px-4 py-2 text-sm w-full">View More</button>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg project-card animate-on-load animate-delay-5">
+                    <div class="h-48 bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                        <i class="fas fa-book-open text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">🎓 Education LMS</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Learning Management System designed for educational institutions with course management and student tracking.
+                        </p>
+                        <button class="btn-secondary px-4 py-2 text-sm w-full">View More</button>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg project-card animate-on-load animate-delay-6">
+                    <div class="h-48 bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+                        <i class="fas fa-stopwatch text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">📱 Exam Countdown App</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Android application built with Jetpack Compose that helps students track exam schedules and manage study time.
+                        </p>
+                        <button class="btn-secondary px-4 py-2 text-sm w-full">View More</button>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg project-card animate-on-load animate-delay-7">
+                    <div class="h-48 bg-gradient-to-br from-accent to-primary flex items-center justify-center">
+                        <i class="fas fa-palette text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">🎥 Graphic Design Portfolio</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Collection of branding, motion graphics, and visual design projects created for various clients and personal initiatives.
+                        </p>
+                        <button class="btn-secondary px-4 py-2 text-sm w-full">View More</button>
+                    </div>
+                </div>
+                
+                <!-- Project 7 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg project-card animate-on-load animate-delay-8">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                        <i class="fab fa-tiktok text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">🎬 AI Content Creation</h3>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            TikTok & YouTube Showcase featuring AI tutorials, trend analyses, and educational content for tech enthusiasts.
+                        </p>
+                        <button class="btn-secondary px-4 py-2 text-sm w-full">View More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Grid Section -->
+<section class="py-20 bg-white dark:bg-gray-800">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16 animate-on-load animate-delay-1">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">My Creative World</h2>
+            <div class="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
+            <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                A glimpse into my creative journey — projects, moments, and inspirations that define my work.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <!-- Image 1 -->
+            <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+                <img src="https://p16-sign-sg.tiktokcdn.com/tos-alisg-avt-0068/283868e95b9c8871958969f0ec92dd88~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=89703fb1&x-expires=1757264400&x-signature=qSxfug0Lc6OA5WUpjyUdAiv3NDk%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=my2" alt="Creative Work" class="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p class="text-white font-medium">Tech Talk</p>
+                </div>
+            </div>
+            
+            <!-- Image 2 -->
+            <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 md:row-span-2">
+                <img src="https://media.licdn.com/dms/image/v2/D5622AQGTLT8o5xo8bg/feedshare-shrink_800/B56Zdkj3BrGoAo-/0/1749738836284?e=1759968000&v=beta&t=z-mCYAFycYYRnBn1seoDRG-Ai2EWHIjGY58Gw3MrKKQ" alt="Creative Work" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p class="text-white font-medium">Workshop Moment</p>
+                </div>
+            </div>
+            
+            <!-- Image 3 -->
+            <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+                <img src="https://media.licdn.com/dms/image/v2/D5622AQEtr3m7JwKpxQ/feedshare-shrink_1280/B56Zdkj3AHH8As-/0/1749738817957?e=1759968000&v=beta&t=MO9LzMhB2UrK-APgbn2bAJQOnQDPiLvkliBP9EpAXxw" alt="Creative Work" class="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p class="text-white font-medium">Workshop Moment</p>
+                </div>
+            </div>
+            
+            <!-- Image 4 -->
+            <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 lg:row-span-2">
+                <img src="https://media.licdn.com/dms/image/v2/D5622AQEAnDmdhp6I0w/feedshare-shrink_1280/B56Zdkj3CZHUAo-/0/1749738838538?e=1759968000&v=beta&t=x_oPaHf76R6xl6i9j6m_kc-9l9is61AH8VAx6CXeKVE" alt="Creative Work" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p class="text-white font-medium">Workshop Moment</p>
+                </div>
+            </div>
+            
+            <!-- Image 5 -->
+            <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+                <img src="https://placehold.co/600x600" alt="Creative Work" class="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p class="text-white font-medium">Tech Event</p>
+                </div>
+            </div>
+            
+            <!-- Image 6 -->
+            <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+                <img src="https://placehold.co/600x600" alt="Creative Work" class="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p class="text-white font-medium">Coding Session</p>
+                </div>
+            </div>
+            
+            <!-- Image 7 -->
+            <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 md:row-span-2">
+                <img src="https://placehold.co/600x800" alt="Creative Work" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p class="text-white font-medium">Team Project</p>
+                </div>
+            </div>
+            
+            <!-- Image 8 -->
+            <div class="relative group overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2">
+                <img src="https://placehold.co/600x600" alt="Creative Work" class="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p class="text-white font-medium">Innovation</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-12">
+            <button class="btn-secondary px-6 py-3 rounded-lg font-medium inline-flex items-center justify-center">
+                <i class="fas fa-images mr-2"></i> View Full Gallery
+            </button>
+        </div>
+    </div>
+</section>
+
+    <!-- Vision & Goals Section -->
+    <section class="py-20 bg-gradient-to-br from-primary to-secondary dark:from-primary dark:to-secondary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-4xl mx-auto animate-on-load animate-delay-1">
+                <div class="mb-8">
+                    <i class="fas fa-bullseye text-5xl mb-6 opacity-80"></i>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">Vision & Goals</h2>
+                </div>
+                
+                <blockquote class="text-xl md:text-2xl italic mb-8 leading-relaxed px-4 md:px-12">
+                    "Aspiring to be a Forbes 30 Under 30 honoree as a Tech Innovator, Startup Founder, AI for Good Leader, and EdTech Pioneer."
+                </blockquote>
+                
+                <p class="text-lg mb-12 px-4 md:px-8">
+                    <i class="fas fa-globe-americas mr-2"></i> I aim to create AI-driven solutions that empower communities and inspire young innovators through both technology and content creation.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mt-12">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 animate-on-load animate-delay-2">
+                        <i class="fas fa-microchip text-3xl mb-4"></i>
+                        <h3 class="text-lg font-semibold mb-2">Tech Innovator</h3>
+                        <p class="text-sm opacity-90">Pushing boundaries with cutting-edge solutions</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 animate-on-load animate-delay-3">
+                        <i class="fas fa-building text-3xl mb-4"></i>
+                        <h3 class="text-lg font-semibold mb-2">Startup Founder</h3>
+                        <p class="text-sm opacity-90">Building companies that solve real problems</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 animate-on-load animate-delay-4">
+                        <i class="fas fa-heart text-3xl mb-4"></i>
+                        <h3 class="text-lg font-semibold mb-2">AI for Good</h3>
+                        <p class="text-sm opacity-90">Using technology to create positive impact</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 animate-on-load animate-delay-5">
+                        <i class="fas fa-graduation-cap text-3xl mb-4"></i>
+                        <h3 class="text-lg font-semibold mb-2">EdTech Pioneer</h3>
+                        <p class="text-sm opacity-90">Transforming education through technology</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 animate-on-load animate-delay-1">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
+                <div class="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+                </p>
+            </div>
+            
+            <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="animate-on-load animate-delay-2">
+                    <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Location</h4>
+                                <p class="text-gray-700 dark:text-gray-300">Kurunegala, Sri Lanka</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-envelope text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Email</h4>
+                                <p class="text-gray-700 dark:text-gray-300">denuwan38@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fab fa-linkedin-in text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">LinkedIn</h4>
+                                <p class="text-gray-700 dark:text-gray-300">linkedin.com/in/denuwanwijesinghe</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fab fa-github text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">GitHub</h4>
+                                <p class="text-gray-700 dark:text-gray-300">github.com/Denuwan392</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fab fa-tiktok text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">TikTok</h4>
+                                <p class="text-gray-700 dark:text-gray-300">@deez.reels</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fab fa-youtube text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">YouTube</h4>
+                                <p class="text-gray-700 dark:text-gray-300">Deez reels</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-semibold mb-4">Connect with me</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://lk.linkedin.com/in/denuwan-wijesinghe-2423971b8" target="_blank" class="w-10 h-10 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/Denuwan392" target="_blank" class="w-10 h-10 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://www.tiktok.com/@deez.reels?_t=ZS-8zTnvjcAABG&_r=1" target="_blank" class="w-10 h-10 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="https://www.youtube.com/@deezreels1" target="_blank" class="w-10 h-10 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-load animate-delay-3">
+                    <h3 class="text-2xl font-bold mb-6">Send Me a Message</h3>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-primary focus:border-transparent transition-colors">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-primary focus:border-transparent transition-colors">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full px-6 py-3 rounded-lg font-medium">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark dark:bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-2">Denuwan Wijesinghe</h3>
+                    <p class="text-gray-400">AI Undergraduate | Tech Innovator</p>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="#home" class="hover:text-secondary transition-colors">Home</a>
+                    <a href="#about" class="hover:text-secondary transition-colors">About</a>
+                    <a href="#skills" class="hover:text-secondary transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-secondary transition-colors">Projects</a>
+                    <a href="#contact" class="hover:text-secondary transition-colors">Contact</a>
+                </div>
+                
+                <div class="text-gray-400 text-sm">
+                    © 2025 Denuwan Wijesinghe – All Rights Reserved
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:bg-secondary hover:shadow-xl">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+</body>
+</html>
